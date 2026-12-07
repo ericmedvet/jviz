@@ -44,6 +44,11 @@ public record Rectangle(Point topLeft, Point bottomRight) implements Polygon {
     return new Rectangle(new Point(min.x(), max.y()), new Point(max.x(), min.y()));
   }
 
+  @Override
+  public double area() {
+    return width() * height();
+  }
+
   public Segment bottomEdge() {
     return new Segment(bottomLeft(), bottomRight);
   }

@@ -22,12 +22,17 @@ package io.github.ericmedvet.jviz.core.geometry;
 import java.util.ArrayList;
 import java.util.List;
 
-public record Circle(Point center, double radius) implements BoundedEntity {
+public record Circle(Point center, double radius) implements ClosedShape {
 
   public Circle {
     if (radius <= 0) {
       throw new IllegalArgumentException("Radius must be positive.");
     }
+  }
+
+  @Override
+  public double area() {
+    return Math.PI * radius * radius;
   }
 
   @Override

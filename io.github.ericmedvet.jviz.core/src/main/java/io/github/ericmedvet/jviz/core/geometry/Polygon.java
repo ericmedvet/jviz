@@ -23,13 +23,37 @@ package io.github.ericmedvet.jviz.core.geometry;
 import java.util.List;
 import java.util.stream.IntStream;
 
-public interface Polygon extends BoundedEntity {
+public interface Polygon extends ClosedShape {
 
   static Polygon of(List<Point> vertexes) {
     record HardPolygon(List<Point> vertexes) implements Polygon {
 
     }
     return new HardPolygon(vertexes);
+  }
+
+  @Override
+  default double area() {
+    double a = 0d;
+    for (int i = 0; i < vertexes().size(); i = i + 1) {
+      int j = (i == vertexes().size() - 1) ? 0 : (i + 1);
+      a = a + vertexes().get(i).x() * vertexes().get(j).y() - vertexes().get(j).x() * vertexes().get(i).y();
+    }
+    return 0.5d * Math.abs(a);
+  }
+
+  @Override
+  default Rectangle boundingBox() {
+    return Rectangle.of(
+        new Point(
+            vertexes().stream().mapToDouble(Point::x).min().orElseThrow(),
+            vertexes().stream().mapToDouble(Point::y).min().orElseThrow()
+        ),
+        new Point(
+            vertexes().stream().mapToDouble(Point::x).max().orElseThrow(),
+            vertexes().stream().mapToDouble(Point::y).max().orElseThrow()
+        )
+    );
   }
 
   default Point center() {
@@ -48,20 +72,6 @@ public interface Polygon extends BoundedEntity {
             )
         )
         .toList();
-  }
-
-  @Override
-  default Rectangle boundingBox() {
-    return Rectangle.of(
-        new Point(
-            vertexes().stream().mapToDouble(Point::x).min().orElseThrow(),
-            vertexes().stream().mapToDouble(Point::y).min().orElseThrow()
-        ),
-        new Point(
-            vertexes().stream().mapToDouble(Point::x).max().orElseThrow(),
-            vertexes().stream().mapToDouble(Point::y).max().orElseThrow()
-        )
-    );
   }
 
   List<Point> vertexes();
