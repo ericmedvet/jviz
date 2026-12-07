@@ -39,7 +39,7 @@ import java.util.function.UnaryOperator;
 
 public abstract class AggregatedXYDataSeriesMKPAF<E, K, L> extends AbstractMultipleKPAF<E, XYDataSeriesPlot, K, List<XYDataSeries>, L, Table<Number, L, Map<K, List<Number>>>> {
 
-  private final Function<? super K, ? extends L> lineFunction;
+  private final Function<? super K, ? extends L> groupingFunction;
   private final Function<? super E, ? extends Number> yFunction;
   private final Function<List<Number>, Number> valueAggregator;
   private final Function<List<Number>, Number> minAggregator;
@@ -51,7 +51,7 @@ public abstract class AggregatedXYDataSeriesMKPAF<E, K, L> extends AbstractMulti
   public AggregatedXYDataSeriesMKPAF(
       Function<? super K, ? extends L> xSubplotFunction,
       Function<? super K, ? extends L> ySubplotFunction,
-      Function<? super K, ? extends L> lineFunction,
+      Function<? super K, ? extends L> groupingFunction,
       Function<? super E, ? extends Number> yFunction,
       Function<List<Number>, Number> valueAggregator,
       Function<List<Number>, Number> minAggregator,
@@ -61,7 +61,7 @@ public abstract class AggregatedXYDataSeriesMKPAF<E, K, L> extends AbstractMulti
       DoubleRange yRange
   ) {
     super(xSubplotFunction, ySubplotFunction);
-    this.lineFunction = lineFunction;
+    this.groupingFunction = groupingFunction;
     this.yFunction = yFunction;
     this.valueAggregator = valueAggregator;
     this.minAggregator = minAggregator;
@@ -90,7 +90,7 @@ public abstract class AggregatedXYDataSeriesMKPAF<E, K, L> extends AbstractMulti
         .stream()
         .map(
             lineL -> XYDataSeries.of(
-                FormattedFunction.format(lineFunction).formatted(lineL),
+                FormattedFunction.format(groupingFunction).formatted(lineL),
                 table.column(lineL)
                     .entrySet()
                     .stream()
@@ -180,13 +180,13 @@ public abstract class AggregatedXYDataSeriesMKPAF<E, K, L> extends AbstractMulti
       K k
   ) {
     Number x = xValue(e, k);
-    L lineL = lineFunction.apply(k);
+    L lineL = groupingFunction.apply(k);
     Map<K, List<Number>> values = table.get(x, lineL);
     if (values == null) {
       values = new HashMap<>();
       table.set(x, lineL, values);
     }
-    values.computeIfAbsent(k, run -> new ArrayList<>()).add(yFunction.apply(e));
+    values.computeIfAbsent(k, _ -> new ArrayList<>()).add(yFunction.apply(e));
     return table;
   }
 

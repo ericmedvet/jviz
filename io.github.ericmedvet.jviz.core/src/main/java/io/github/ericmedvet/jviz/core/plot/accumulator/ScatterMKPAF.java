@@ -40,7 +40,7 @@ import java.util.function.UnaryOperator;
 
 public class ScatterMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, XYDataSeriesPlot, K, List<XYDataSeries>, L, Map<L, Map<K, List<Point>>>> {
 
-  private final Function<? super K, ? extends L> groupFunction;
+  private final Function<? super K, ? extends L> groupingFunction;
   private final Function<? super E, ? extends Number> xFunction;
   private final Function<? super E, ? extends Number> yFunction;
   private final Function<? super E, X> predicateValueFunction;
@@ -52,7 +52,7 @@ public class ScatterMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, XYDataSeri
   public ScatterMKPAF(
       Function<? super K, ? extends L> xSubplotFunction,
       Function<? super K, ? extends L> ySubplotFunction,
-      Function<? super K, ? extends L> groupFunction,
+      Function<? super K, ? extends L> groupingFunction,
       Function<? super E, ? extends Number> xFunction,
       Function<? super E, ? extends Number> yFunction,
       Function<? super E, X> predicateValueFunction,
@@ -62,7 +62,7 @@ public class ScatterMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, XYDataSeri
       DoubleRange yRange
   ) {
     super(xSubplotFunction, ySubplotFunction);
-    this.groupFunction = groupFunction;
+    this.groupingFunction = groupingFunction;
     this.xFunction = xFunction;
     this.yFunction = yFunction;
     this.predicateValueFunction = predicateValueFunction;
@@ -91,7 +91,7 @@ public class ScatterMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, XYDataSeri
         .stream()
         .map(
             entry -> XYDataSeries.of(
-                FormattedFunction.format(groupFunction).formatted(entry.getKey()),
+                FormattedFunction.format(groupingFunction).formatted(entry.getKey()),
                 entry.getValue()
                     .values()
                     .stream()
@@ -161,7 +161,7 @@ public class ScatterMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, XYDataSeri
   ) {
     X predicateValue = predicateValueFunction.apply(e);
     if (predicate.test(predicateValue)) {
-      L groupL = groupFunction.apply(k);
+      L groupL = groupingFunction.apply(k);
       map.computeIfAbsent(groupL, l -> new HashMap<>())
           .computeIfAbsent(k, thisK -> new ArrayList<>())
           .add(

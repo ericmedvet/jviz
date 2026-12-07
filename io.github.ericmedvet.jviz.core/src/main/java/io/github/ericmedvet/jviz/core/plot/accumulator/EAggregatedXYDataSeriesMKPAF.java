@@ -31,7 +31,7 @@ public class EAggregatedXYDataSeriesMKPAF<E, K, L> extends AggregatedXYDataSerie
   public EAggregatedXYDataSeriesMKPAF(
       Function<? super K, ? extends L> xSubplotFunction,
       Function<? super K, ? extends L> ySubplotFunction,
-      Function<? super K, ? extends L> lineFunction,
+      Function<? super K, ? extends L> groupingFunction,
       Function<? super E, ? extends Number> yFunction,
       Function<List<Number>, Number> valueAggregator,
       Function<List<Number>, Number> minAggregator,
@@ -44,7 +44,7 @@ public class EAggregatedXYDataSeriesMKPAF<E, K, L> extends AggregatedXYDataSerie
     super(
         xSubplotFunction,
         ySubplotFunction,
-        lineFunction,
+        groupingFunction,
         yFunction,
         valueAggregator,
         minAggregator,

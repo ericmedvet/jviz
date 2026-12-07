@@ -39,7 +39,7 @@ import java.util.function.UnaryOperator;
 public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, DistributionPlot, K, List<Data>, L, Map<L, Map<K, List<Number>>>> {
 
   protected final Function<? super E, X> predicateValueFunction;
-  private final Function<? super K, ? extends L> lineFunction;
+  private final Function<? super K, ? extends L> groupingFunction;
   private final Function<? super E, ? extends Number> yFunction;
   private final Predicate<? super X> predicate;
   private final UnaryOperator<List<Number>> rFilter;
@@ -48,7 +48,7 @@ public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, Distr
   public DistributionMKPAF(
       Function<? super K, ? extends L> xSubplotFunction,
       Function<? super K, ? extends L> ySubplotFunction,
-      Function<? super K, ? extends L> lineFunction,
+      Function<? super K, ? extends L> groupingFunction,
       Function<? super E, ? extends Number> yFunction,
       Function<? super E, X> predicateValueFunction,
       Predicate<? super X> predicate,
@@ -56,7 +56,7 @@ public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, Distr
       DoubleRange yRange
   ) {
     super(xSubplotFunction, ySubplotFunction);
-    this.lineFunction = lineFunction;
+    this.groupingFunction = groupingFunction;
     this.yFunction = yFunction;
     this.predicateValueFunction = predicateValueFunction;
     this.predicate = predicate;
@@ -83,7 +83,7 @@ public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, Distr
         .stream()
         .map(
             e -> new DistributionPlot.Data(
-                FormattedFunction.format(lineFunction).formatted(e.getKey()),
+                FormattedFunction.format(groupingFunction).formatted(e.getKey()),
                 e.getValue()
                     .values()
                     .stream()
@@ -130,7 +130,7 @@ public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, Distr
             ),
         NamedFunction.name(xSubplotFunction),
         NamedFunction.name(ySubplotFunction),
-        NamedFunction.name(lineFunction),
+        NamedFunction.name(groupingFunction),
         NamedFunction.name(yFunction),
         yRange,
         grid
@@ -152,9 +152,9 @@ public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, Distr
   ) {
     X predicateValue = predicateValueFunction.apply(e);
     if (predicate.test(predicateValue)) {
-      L lineL = lineFunction.apply(k);
-      map.computeIfAbsent(lineL, l -> new HashMap<>())
-          .computeIfAbsent(k, thisK -> new ArrayList<>())
+      L lineL = groupingFunction.apply(k);
+      map.computeIfAbsent(lineL, _ -> new HashMap<>())
+          .computeIfAbsent(k, _ -> new ArrayList<>())
           .add(yFunction.apply(e));
     }
     return map;
