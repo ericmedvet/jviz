@@ -19,16 +19,21 @@
  */
 package io.github.ericmedvet.jviz.buildable.builders;
 
+import io.github.ericmedvet.jnb.core.Alias;
 import io.github.ericmedvet.jnb.core.Discoverable;
 import io.github.ericmedvet.jnb.core.Param;
+import io.github.ericmedvet.jnb.core.ParamMap.Type;
+import io.github.ericmedvet.jnb.core.PassThroughParam;
 import io.github.ericmedvet.jnb.datastructure.DoubleRange;
 import io.github.ericmedvet.jviz.core.plot.XYDataSeries;
 import io.github.ericmedvet.jviz.core.plot.accumulator.AggregatedXYDataSeriesMKPAF;
+import io.github.ericmedvet.jviz.core.plot.accumulator.AggregatingDistributionMKPAF;
 import io.github.ericmedvet.jviz.core.plot.accumulator.DistributionMKPAF;
 import io.github.ericmedvet.jviz.core.plot.accumulator.EAggregatedXYDataSeriesMKPAF;
 import io.github.ericmedvet.jviz.core.plot.accumulator.KAggregatedXYDataSeriesMKPAF;
 import io.github.ericmedvet.jviz.core.plot.accumulator.ScatterMKPAF;
 import java.util.List;
+import java.util.SortedMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
@@ -38,6 +43,40 @@ public class MultiPlots {
   private MultiPlots() {
   }
 
+  @Alias(
+      name = "aucBoxplot", passThroughParams = {@PassThroughParam(name = "normalized", value = "false", type = Type.BOOLEAN)}, value = // spotless:off
+      """
+          aggregatingBoxplot(
+            yReducer = f.avg();
+            aggregation = f.auc(normalized = $normalized)
+          )
+          """) // spotless:on
+  public static <E, R, X> AggregatingDistributionMKPAF<E, R, String, X> aggregatingBoxplot(
+      @Param("xSubplot") Function<? super R, String> xSubplotFunction,
+      @Param("ySubplot") Function<? super R, String> ySubplotFunction,
+      @Param("box") Function<? super R, String> boxFunction,
+      @Param("x") Function<? super E, ? extends Number> xFunction,
+      @Param("y") Function<? super E, ? extends Number> yFunction,
+      @Param("predicateValue") Function<E, X> predicateValueFunction,
+      @Param("condition") Predicate<X> condition,
+      @Param("yReducer") Function<List<Number>, Number> yReducerFunction,
+      @Param("aggregation") Function<SortedMap<Number, Number>, Number> aggregationFunction,
+      @Param(value = "yRange", dNPM = "m.range(min=-Infinity;max=Infinity)") DoubleRange yRange
+  ) {
+    return new AggregatingDistributionMKPAF<>(
+        xSubplotFunction,
+        ySubplotFunction,
+        boxFunction,
+        xFunction,
+        yFunction,
+        predicateValueFunction,
+        condition,
+        yReducerFunction,
+        aggregationFunction,
+        yRange
+    );
+  }
+
   public static <E, K, X> ScatterMKPAF<E, K, String, X> scatter(
       @Param("xSubplot") Function<? super K, String> xSubplotFunction,
       @Param("ySubplot") Function<? super K, String> ySubplotFunction,
@@ -45,7 +84,7 @@ public class MultiPlots {
       @Param("x") Function<? super E, ? extends Number> xFunction,
       @Param("y") Function<? super E, ? extends Number> yFunction,
       @Param("predicateValue") Function<E, X> predicateValueFunction,
-      @Param(value = "condition", dNPM = "predicate.gtEq(t=1)") Predicate<X> condition,
+      @Param("condition") Predicate<X> condition,
       @Param(value = "xRange", dNPM = "m.range(min=-Infinity;max=Infinity)") DoubleRange xRange,
       @Param(value = "yRange", dNPM = "m.range(min=-Infinity;max=Infinity)") DoubleRange yRange,
       @Param(value = "limitOneYForK", dB = true) boolean limitOneYForK
@@ -122,7 +161,7 @@ public class MultiPlots {
       @Param("box") Function<? super R, String> boxFunction,
       @Param("y") Function<? super E, ? extends Number> yFunction,
       @Param("predicateValue") Function<E, X> predicateValueFunction,
-      @Param(value = "condition", dNPM = "predicate.gtEq(t=1)") Predicate<X> condition,
+      @Param("condition") Predicate<X> condition,
       @Param(value = "yRange", dNPM = "m.range(min=-Infinity;max=Infinity)") DoubleRange yRange,
       @Param(value = "limitOneYForK", dB = true) boolean limitOneYForK
   ) {

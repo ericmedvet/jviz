@@ -152,8 +152,7 @@ public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, Distr
   ) {
     X predicateValue = predicateValueFunction.apply(e);
     if (predicate.test(predicateValue)) {
-      L lineL = groupingFunction.apply(k);
-      map.computeIfAbsent(lineL, _ -> new HashMap<>())
+      map.computeIfAbsent(groupingFunction.apply(k), _ -> new HashMap<>())
           .computeIfAbsent(k, _ -> new ArrayList<>())
           .add(yFunction.apply(e));
     }
@@ -162,6 +161,6 @@ public class DistributionMKPAF<E, K, L, X> extends AbstractMultipleKPAF<E, Distr
 
   @Override
   public String toString() {
-    return "distributionMRPAF(yFunction=" + yFunction + ')';
+    return "distributionMKPAF(yFunction=%s)".formatted(yFunction);
   }
 }

@@ -180,11 +180,11 @@ public abstract class AggregatedXYDataSeriesMKPAF<E, K, L> extends AbstractMulti
       K k
   ) {
     Number x = xValue(e, k);
-    L lineL = groupingFunction.apply(k);
-    Map<K, List<Number>> values = table.get(x, lineL);
+    L groupL = groupingFunction.apply(k);
+    Map<K, List<Number>> values = table.get(x, groupL);
     if (values == null) {
       values = new HashMap<>();
-      table.set(x, lineL, values);
+      table.set(x, groupL, values);
     }
     values.computeIfAbsent(k, _ -> new ArrayList<>()).add(yFunction.apply(e));
     return table;
@@ -192,7 +192,7 @@ public abstract class AggregatedXYDataSeriesMKPAF<E, K, L> extends AbstractMulti
 
   @Override
   public String toString() {
-    return "aggregatedXyMRPAF(xFunction=" + xName() + ";yFunction=" + yFunction + ')';
+    return "aggregatedXyMKPAF(xFunction=" + xName() + ";yFunction=" + yFunction + ')';
   }
 
   protected abstract Number xValue(E e, K k);

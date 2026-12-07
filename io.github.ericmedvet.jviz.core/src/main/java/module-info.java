@@ -39,4 +39,5 @@ module io.github.ericmedvet.jviz.core {
   requires smile.base;
   requires org.jspecify;
   requires commons.math3;
+  requires io.github.ericmedvet.jnb.core;
 }
