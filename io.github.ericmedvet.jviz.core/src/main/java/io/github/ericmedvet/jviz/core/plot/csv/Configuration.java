@@ -20,7 +20,6 @@
 package io.github.ericmedvet.jviz.core.plot.csv;
 
 import java.util.List;
-import java.util.Map;
 import org.apache.commons.csv.CSVFormat;
 
 public record Configuration(
@@ -28,19 +27,30 @@ public record Configuration(
     String doubleFormat,
     String delimiter,
     List<Replacement> replacements,
-    String missingDataString
+    String missingDataString,
+    Mode mode,
+    HeatPolyMapPlot heatPolyMapPlot
 ) {
 
-  public static final Map<Mode, Configuration> DEFAULTS = Map.ofEntries(
-      Map.entry(Mode.NORMAL, new Configuration(".", "%f", ";", List.of(), "")),
-      Map.entry(
-          Mode.PAPER_FRIENDLY,
-          new Configuration(".", "%.3e", "\t", List.of(new Configuration.Replacement("\\W+", ".")), "nan")
-      )
+  public record HeatPolyMapPlot(
+      String pointDelimiter,
+      String coordinateDelimiter
+  ) {
+    public final static HeatPolyMapPlot DEFAULT = new HeatPolyMapPlot("|", ",");
+  }
+
+  public static final Configuration DEFAULT = new Configuration(
+      ".",
+      "%.3e",
+      "\t",
+      List.of(new Configuration.Replacement("\\W+", ".")),
+      "nan",
+      Mode.PAPER_FRIENDLY,
+      HeatPolyMapPlot.DEFAULT
   );
 
   public CSVFormat getCSVFormat() {
-    return CSVFormat.DEFAULT.builder().setDelimiter(delimiter).build();
+    return CSVFormat.DEFAULT.builder().setDelimiter(delimiter).get();
   }
 
   public enum Mode {

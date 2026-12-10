@@ -19,6 +19,7 @@
  */
 package io.github.ericmedvet.jviz.buildable.builders;
 
+import io.github.ericmedvet.jnb.core.Alias;
 import io.github.ericmedvet.jnb.core.Cacheable;
 import io.github.ericmedvet.jnb.core.Discoverable;
 import io.github.ericmedvet.jnb.core.Param;
@@ -36,6 +37,7 @@ import io.github.ericmedvet.jviz.core.plot.VectorialFieldPlot;
 import io.github.ericmedvet.jviz.core.plot.XYDataSeriesPlot;
 import io.github.ericmedvet.jviz.core.plot.XYPlot;
 import io.github.ericmedvet.jviz.core.plot.csv.DistributionPlotCsvBuilder;
+import io.github.ericmedvet.jviz.core.plot.csv.HeatPolyMapPlotCsvBuilder;
 import io.github.ericmedvet.jviz.core.plot.csv.LandscapePlotCsvBuilder;
 import io.github.ericmedvet.jviz.core.plot.csv.TrajectoryPlotCsvBuilder;
 import io.github.ericmedvet.jviz.core.plot.csv.UnivariateGridPlotCsvBuilder;
@@ -69,35 +71,31 @@ public class Functions {
   private Functions() {
   }
 
+  @Alias(
+      name = "tsvPlotter", value = // spotless:off
+      """
+          csvPlotter(configuration = viz.plot.configuration.tsv(); name = "tsv.plotter")
+          """ // spotless:on
+  )
   @Cacheable
   public static <X, P extends XYPlot<D>, D> NamedFunction<X, String> csvPlotter(
       @Param(value = "of", dNPM = "f.identity()") Function<X, P> beforeF,
-      @Param(value = "columnNameJoiner", dS = ".") String columnNameJoiner,
-      @Param(value = "doubleFormat", dS = "%.3e") String doubleFormat,
-      @Param(value = "delimiter", dS = "\t") String delimiter,
-      @Param(value = "missingDataString", dS = "nan") String missingDataString,
-      @Param(value = "mode", dS = "paper_friendly") io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode m
+      @Param(value = "configuration", dNPM = "viz.plot.configuration.csv()") io.github.ericmedvet.jviz.core.plot.csv.Configuration c,
+      @Param(value = "name", dS = "csv.plotter") String name
   ) {
-    io.github.ericmedvet.jviz.core.plot.csv.Configuration c = new io.github.ericmedvet.jviz.core.plot.csv.Configuration(
-        columnNameJoiner,
-        doubleFormat,
-        delimiter,
-        List.of(new io.github.ericmedvet.jviz.core.plot.csv.Configuration.Replacement("\\W+", ".")),
-        missingDataString
-    );
     Function<P, String> f = p -> switch (p) {
-      case DistributionPlot dp -> new DistributionPlotCsvBuilder(c, m).apply(dp);
-      case LandscapePlot lsp -> new LandscapePlotCsvBuilder(c, m).apply(lsp);
-      case XYDataSeriesPlot xyp -> new XYDataSeriesPlotCsvBuilder(c, m).apply(xyp);
-      case UnivariateGridPlot ugp -> new UnivariateGridPlotCsvBuilder(c, m).apply(ugp);
-      case VectorialFieldPlot vfp -> new VectorialFieldPlotCsvBuilder(c, m).apply(vfp);
-      case TrajectoryPlot tp -> new TrajectoryPlotCsvBuilder(c, m).apply(tp);
-      // TODO maybe add HeatPolyMapPlot plots
+      case DistributionPlot dp -> new DistributionPlotCsvBuilder(c).apply(dp);
+      case LandscapePlot lsp -> new LandscapePlotCsvBuilder(c).apply(lsp);
+      case XYDataSeriesPlot xyp -> new XYDataSeriesPlotCsvBuilder(c).apply(xyp);
+      case UnivariateGridPlot ugp -> new UnivariateGridPlotCsvBuilder(c).apply(ugp);
+      case VectorialFieldPlot vfp -> new VectorialFieldPlotCsvBuilder(c).apply(vfp);
+      case TrajectoryPlot tp -> new TrajectoryPlotCsvBuilder(c).apply(tp);
+      case HeatPolyMapPlot hpmp -> new HeatPolyMapPlotCsvBuilder(c).apply(hpmp);
       default -> throw new IllegalArgumentException(
           "Unsupported type of plot %s".formatted(p.getClass().getSimpleName())
       );
     };
-    return NamedFunction.from(f, "csv.plotter").compose(beforeF);
+    return NamedFunction.from(f, name).compose(beforeF);
   }
 
   private static <P> Object image(P plot, Supplier<? extends Drawer<? super P>> supplier, int w, int h, String type) {

@@ -64,10 +64,7 @@ public class HeatPolyMapSEPAF<E, K, X, V> extends AbstractSingleEPAF<E, HeatPoly
           return mapValueFunctions.stream()
               .map(
                   mvf -> Map.entry(
-                      mapFunctions.size() == 1 ? NamedFunction.name(mvf) : "%s on %s".formatted(
-                          NamedFunction.name(mvf),
-                          NamedFunction.name(mf)
-                      ),
+                      NamedFunction.name(mvf),
                       vMap.entrySet()
                           .stream()
                           .collect(
@@ -92,7 +89,7 @@ public class HeatPolyMapSEPAF<E, K, X, V> extends AbstractSingleEPAF<E, HeatPoly
     return new HeatPolyMapPlot(
         titleFunction.apply(k),
         NamedFunction.name(predicateValueFunction),
-        "value",
+        "value.name",
         "x",
         "y",
         DoubleRange.UNBOUNDED,

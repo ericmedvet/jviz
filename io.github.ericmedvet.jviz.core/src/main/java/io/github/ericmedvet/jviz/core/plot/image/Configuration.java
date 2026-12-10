@@ -202,7 +202,7 @@ public record Configuration(
       Color polyBorderColor
   ) {
     public static final HeatPolyMapPlot DEFAULT = new HeatPolyMapPlot(
-        0.0025,
+        0.0,
         0.0015,
         20,
         0.2,

@@ -19,17 +19,15 @@
  */
 package io.github.ericmedvet.jviz.core.plot.csv;
 
-import io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Function;
 
 public abstract class AbstractCsvBuilder<P> implements Function<P, String> {
   protected final Configuration c;
-  protected final Mode mode;
 
-  public AbstractCsvBuilder(Configuration c, Mode mode) {
+  public AbstractCsvBuilder(Configuration c) {
     this.c = c;
-    this.mode = mode;
   }
 
   protected List<Object> processRecord(List<?> record) {
@@ -39,7 +37,7 @@ public abstract class AbstractCsvBuilder<P> implements Function<P, String> {
             return c.missingDataString();
           }
           if (o instanceof Double d) {
-            return c.doubleFormat().formatted(d);
+            return formatDouble(d);
           }
           if (o instanceof String s) {
             for (Configuration.Replacement replacement : c.replacements()) {
@@ -50,5 +48,9 @@ public abstract class AbstractCsvBuilder<P> implements Function<P, String> {
           return o;
         })
         .toList();
+  }
+
+  protected String formatDouble(Double d) {
+    return String.format(Locale.ROOT, c.doubleFormat(), d);
   }
 }

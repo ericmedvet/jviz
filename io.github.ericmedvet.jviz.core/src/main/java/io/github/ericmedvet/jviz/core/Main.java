@@ -40,7 +40,7 @@ import io.github.ericmedvet.jviz.core.plot.VectorialFieldPlot;
 import io.github.ericmedvet.jviz.core.plot.XYDataSeries;
 import io.github.ericmedvet.jviz.core.plot.XYDataSeriesPlot;
 import io.github.ericmedvet.jviz.core.plot.XYPlot.TitledData;
-import io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode;
+import io.github.ericmedvet.jviz.core.plot.csv.HeatPolyMapPlotCsvBuilder;
 import io.github.ericmedvet.jviz.core.plot.csv.VectorialFieldPlotCsvBuilder;
 import io.github.ericmedvet.jviz.core.plot.csv.XYDataSeriesPlotCsvBuilder;
 import io.github.ericmedvet.jviz.core.plot.image.BoxPlotDrawer;
@@ -150,7 +150,7 @@ public class Main {
         "y name",
         DoubleRange.UNBOUNDED,
         DoubleRange.UNBOUNDED,
-        new DoubleRange(0.1, 0.5),
+        new DoubleRange(1, 5),
         Grid.create(
             3,
             2,
@@ -162,13 +162,16 @@ public class Main {
                     .collect(
                         Collectors.toMap(
                             r -> r,
-                            r -> rg.nextDouble(2, 5)
+                            _ -> rg.nextDouble(2, 5)
                         )
                     )
             )
         )
     );
     new HeatPolyMapPlotDrawer().show(p);
+    System.out.println(
+        new HeatPolyMapPlotCsvBuilder(io.github.ericmedvet.jviz.core.plot.csv.Configuration.DEFAULT).apply(p)
+    );
   }
 
   public static void onePlot() throws IOException {
@@ -374,10 +377,7 @@ public class Main {
     new VectorialFieldPlotDrawer().show(vfp);
     System.out.println(
         new VectorialFieldPlotCsvBuilder(
-            io.github.ericmedvet.jviz.core.plot.csv.Configuration.DEFAULTS.get(
-                io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode.PAPER_FRIENDLY
-            ),
-            io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode.PAPER_FRIENDLY
+            io.github.ericmedvet.jviz.core.plot.csv.Configuration.DEFAULT
         )
             .apply(vfp)
     );
@@ -464,10 +464,7 @@ public class Main {
     );
     System.out.println(
         new XYDataSeriesPlotCsvBuilder(
-            io.github.ericmedvet.jviz.core.plot.csv.Configuration.DEFAULTS.get(
-                Mode.PAPER_FRIENDLY
-            ),
-            Mode.PAPER_FRIENDLY
+            io.github.ericmedvet.jviz.core.plot.csv.Configuration.DEFAULT
         ).apply(lp)
     );
   }

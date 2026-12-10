@@ -22,7 +22,6 @@ package io.github.ericmedvet.jviz.core.plot.csv;
 import io.github.ericmedvet.jviz.core.plot.TrajectoryPlot;
 import io.github.ericmedvet.jviz.core.plot.TrajectoryPlot.Data.ReducedPoint;
 import io.github.ericmedvet.jviz.core.plot.XYPlot;
-import io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.util.Arrays;
@@ -33,8 +32,8 @@ import org.apache.commons.csv.CSVPrinter;
 
 public class TrajectoryPlotCsvBuilder extends AbstractCsvBuilder<TrajectoryPlot> {
 
-  public TrajectoryPlotCsvBuilder(Configuration c, Mode mode) {
-    super(c, mode);
+  public TrajectoryPlotCsvBuilder(Configuration c) {
+    super(c);
   }
 
   @Override

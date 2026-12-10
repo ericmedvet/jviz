@@ -20,15 +20,14 @@
 package io.github.ericmedvet.jviz.core.plot.csv;
 
 import io.github.ericmedvet.jviz.core.plot.LandscapePlot;
-import io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode;
 
 public class LandscapePlotCsvBuilder extends AbstractCsvBuilder<LandscapePlot> {
 
   private final XYDataSeriesPlotCsvBuilder innerBuilder;
 
-  public LandscapePlotCsvBuilder(Configuration c, Mode mode) {
-    super(c, mode);
-    this.innerBuilder = new XYDataSeriesPlotCsvBuilder(c, mode);
+  public LandscapePlotCsvBuilder(Configuration c) {
+    super(c);
+    this.innerBuilder = new XYDataSeriesPlotCsvBuilder(c);
   }
 
   @Override

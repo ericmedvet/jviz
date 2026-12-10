@@ -34,15 +34,15 @@ import org.apache.commons.csv.CSVPrinter;
 
 public class XYDataSeriesPlotCsvBuilder extends AbstractCsvBuilder<XYDataSeriesPlot> {
 
-  public XYDataSeriesPlotCsvBuilder(Configuration c, Mode mode) {
-    super(c, mode);
+  public XYDataSeriesPlotCsvBuilder(Configuration c) {
+    super(c);
   }
 
   @Override
   public String apply(XYDataSeriesPlot p) {
     StringWriter sw = new StringWriter();
     try (CSVPrinter csvPrinter = new CSVPrinter(sw, c.getCSVFormat())) {
-      if (mode.equals(Mode.NORMAL)) {
+      if (c.mode().equals(Mode.NORMAL)) {
         csvPrinter.printRecord(
             processRecord(
                 List.of(
@@ -79,7 +79,7 @@ public class XYDataSeriesPlotCsvBuilder extends AbstractCsvBuilder<XYDataSeriesP
             }
           }
         }
-      } else if (mode.equals(Mode.PAPER_FRIENDLY)) {
+      } else if (c.mode().equals(Mode.PAPER_FRIENDLY)) {
         Table<Number, String, Number> t = new HashMapTable<>();
         for (XYPlot.TitledData<List<XYDataSeries>> td : p.dataGrid().values()) {
           for (XYDataSeries ds : td.data()) {

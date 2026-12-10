@@ -34,15 +34,15 @@ import org.apache.commons.csv.CSVPrinter;
 
 public class UnivariateGridPlotCsvBuilder extends AbstractCsvBuilder<UnivariateGridPlot> {
 
-  public UnivariateGridPlotCsvBuilder(Configuration c, Mode mode) {
-    super(c, mode);
+  public UnivariateGridPlotCsvBuilder(Configuration c) {
+    super(c);
   }
 
   @Override
   public String apply(UnivariateGridPlot p) {
     StringWriter sw = new StringWriter();
     try (CSVPrinter csvPrinter = new CSVPrinter(sw, c.getCSVFormat())) {
-      if (mode.equals(Mode.NORMAL)) {
+      if (c.mode().equals(Mode.NORMAL)) {
         csvPrinter.printRecord(processRecord(List.of(p.xTitleName(), p.yTitleName(), "x", "y", "v")));
         for (XYPlot.TitledData<Grid<Double>> td : p.dataGrid().values()) {
           for (Grid.Entry<Double> e : td.data()) {
@@ -63,7 +63,7 @@ public class UnivariateGridPlotCsvBuilder extends AbstractCsvBuilder<UnivariateG
             }
           }
         }
-      } else if (mode.equals(Mode.PAPER_FRIENDLY)) {
+      } else if (c.mode().equals(Mode.PAPER_FRIENDLY)) {
         Table<Key, String, Number> t = new HashMapTable<>();
         for (XYPlot.TitledData<Grid<Double>> td : p.dataGrid().values()) {
           for (Grid.Entry<Double> e : td.data()) {

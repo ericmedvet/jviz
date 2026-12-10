@@ -19,9 +19,11 @@
  */
 package io.github.ericmedvet.jviz.buildable.builders;
 
+import io.github.ericmedvet.jnb.core.Alias;
 import io.github.ericmedvet.jnb.core.Cacheable;
 import io.github.ericmedvet.jnb.core.Discoverable;
 import io.github.ericmedvet.jnb.core.Param;
+import io.github.ericmedvet.jviz.core.plot.csv.Configuration.Mode;
 import io.github.ericmedvet.jviz.core.plot.image.Configuration;
 import io.github.ericmedvet.jviz.core.plot.image.Configuration.BoxPlot;
 import io.github.ericmedvet.jviz.core.plot.image.Configuration.BoxPlot.ExtremeType;
@@ -52,7 +54,36 @@ public class PlotConfigurations {
   private PlotConfigurations() {
   }
 
-  @SuppressWarnings("unused")
+  @Alias(
+      name = "tsv", value = // spotless:off
+      """
+          csv(delimiter = "\t"; missingDataString = "nan"; doubleFormat = "%.3e")
+          """ // spotless:on
+  )
+  @Cacheable
+  public static io.github.ericmedvet.jviz.core.plot.csv.Configuration csv(
+      @Param(value = "columnNameJoiner", dS = ".") String columnNameJoiner,
+      @Param(value = "doubleFormat", dS = "%f") String doubleFormat,
+      @Param(value = "delimiter", dS = ";") String delimiter,
+      @Param(value = "missingDataString", dS = "") String missingDataString,
+      @Param(value = "mode", dS = "paper_friendly") Mode mode,
+      @Param(value = "pointDelimiter", dS = "|") String pointDelimiter,
+      @Param(value = "coordinateDelimiter", dS = ",") String coordinateDelimiter
+  ) {
+    return new io.github.ericmedvet.jviz.core.plot.csv.Configuration(
+        columnNameJoiner,
+        doubleFormat,
+        delimiter,
+        io.github.ericmedvet.jviz.core.plot.csv.Configuration.DEFAULT.replacements(),
+        missingDataString,
+        mode,
+        new io.github.ericmedvet.jviz.core.plot.csv.Configuration.HeatPolyMapPlot(
+            pointDelimiter,
+            coordinateDelimiter
+        )
+    );
+  }
+
   @Cacheable
   public static Configuration image(
       @Param(value = "axesShow", dS = "border") Show axesShow,

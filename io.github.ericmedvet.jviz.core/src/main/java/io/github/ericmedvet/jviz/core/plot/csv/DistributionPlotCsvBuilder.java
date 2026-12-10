@@ -31,15 +31,15 @@ import org.apache.commons.csv.CSVPrinter;
 
 public class DistributionPlotCsvBuilder extends AbstractCsvBuilder<DistributionPlot> {
 
-  public DistributionPlotCsvBuilder(Configuration c, Mode mode) {
-    super(c, mode);
+  public DistributionPlotCsvBuilder(Configuration c) {
+    super(c);
   }
 
   @Override
   public String apply(DistributionPlot p) {
     StringWriter sw = new StringWriter();
     try (CSVPrinter csvPrinter = new CSVPrinter(sw, c.getCSVFormat())) {
-      if (mode.equals(Mode.NORMAL)) {
+      if (c.mode().equals(Mode.NORMAL)) {
         csvPrinter.printRecord(
             processRecord(
                 List.of(
@@ -78,7 +78,7 @@ public class DistributionPlotCsvBuilder extends AbstractCsvBuilder<DistributionP
             );
           }
         }
-      } else if (mode.equals(Mode.PAPER_FRIENDLY)) {
+      } else if (c.mode().equals(Mode.PAPER_FRIENDLY)) {
         Table<Integer, String, Number> t = new HashMapTable<>();
         for (XYPlot.TitledData<List<DistributionPlot.Data>> td : p.dataGrid().values()) {
           for (DistributionPlot.Data ds : td.data()) {

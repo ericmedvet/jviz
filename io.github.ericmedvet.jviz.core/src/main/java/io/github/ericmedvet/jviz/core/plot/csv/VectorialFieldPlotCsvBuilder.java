@@ -36,15 +36,15 @@ import org.apache.commons.csv.CSVPrinter;
 
 public class VectorialFieldPlotCsvBuilder extends AbstractCsvBuilder<VectorialFieldPlot> {
 
-  public VectorialFieldPlotCsvBuilder(Configuration c, Mode mode) {
-    super(c, mode);
+  public VectorialFieldPlotCsvBuilder(Configuration c) {
+    super(c);
   }
 
   @Override
   public String apply(VectorialFieldPlot p) {
     StringWriter sw = new StringWriter();
     try (CSVPrinter csvPrinter = new CSVPrinter(sw, c.getCSVFormat())) {
-      if (mode.equals(Mode.NORMAL)) {
+      if (c.mode().equals(Mode.NORMAL)) {
         csvPrinter.printRecord(
             processRecord(
                 List.of(
@@ -77,7 +77,7 @@ public class VectorialFieldPlotCsvBuilder extends AbstractCsvBuilder<VectorialFi
             }
           }
         }
-      } else if (mode.equals(Mode.PAPER_FRIENDLY)) {
+      } else if (c.mode().equals(Mode.PAPER_FRIENDLY)) {
         Table<VectorialFieldDataSeries.Point, String, VectorialFieldDataSeries.Point> t = new HashMapTable<>();
         for (XYPlot.TitledData<List<VectorialFieldDataSeries>> td : p.dataGrid().values()) {
           for (VectorialFieldDataSeries ds : td.data()) {
