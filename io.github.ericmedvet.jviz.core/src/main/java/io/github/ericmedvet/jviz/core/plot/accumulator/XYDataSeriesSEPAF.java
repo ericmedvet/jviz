@@ -101,7 +101,7 @@ public class XYDataSeriesSEPAF<E, K, X, P> extends AbstractSingleEPAF<E, XYDataS
     return new XYDataSeriesPlot(
         titleFunction.apply(k),
         NamedFunction.name(predicateValueFunction),
-        "",
+        "_",
         NamedFunction.name(xFunction),
         NamedFunction.name(yFunction),
         xRange,

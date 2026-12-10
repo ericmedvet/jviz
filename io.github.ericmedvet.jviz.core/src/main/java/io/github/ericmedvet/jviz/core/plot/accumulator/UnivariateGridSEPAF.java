@@ -79,7 +79,7 @@ public class UnivariateGridSEPAF<E, K, X, G> extends AbstractSingleEPAF<E, Univa
     return new UnivariateGridPlot(
         titleFunction.apply(k),
         NamedFunction.name(predicateValueFunction),
-        "value",
+        "grid.function",
         data.get(0, 0) instanceof RangedGrid<?> rg ? rg.xName() : "x",
         data.get(0, 0) instanceof RangedGrid<?> rg ? rg.yName() : "y",
         DoubleRange.UNBOUNDED,

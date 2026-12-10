@@ -93,7 +93,7 @@ public class VectorialFieldSEPAF<E, K, X, F> extends AbstractSingleEPAF<E, Vecto
     return new VectorialFieldPlot(
         titleFunction.apply(k),
         NamedFunction.name(predicateValueFunction),
-        "value",
+        "field.function",
         "x",
         "y",
         DoubleRange.UNBOUNDED,

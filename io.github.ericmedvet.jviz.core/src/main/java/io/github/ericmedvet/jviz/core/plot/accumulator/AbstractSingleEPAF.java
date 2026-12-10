@@ -22,7 +22,6 @@ package io.github.ericmedvet.jviz.core.plot.accumulator;
 import io.github.ericmedvet.jnb.datastructure.Accumulator;
 import io.github.ericmedvet.jnb.datastructure.FormattedFunction;
 import io.github.ericmedvet.jnb.datastructure.HashMapTable;
-import io.github.ericmedvet.jnb.datastructure.NamedFunction;
 import io.github.ericmedvet.jnb.datastructure.Table;
 import io.github.ericmedvet.jviz.core.plot.XYPlot;
 import java.util.HashSet;
@@ -79,12 +78,7 @@ public abstract class AbstractSingleEPAF<E, P extends XYPlot<D>, K, D, X> implem
             newEntries.forEach(
                 me -> table.set(
                     me.getKey(),
-                    "%s = %s"
-                        .formatted(
-                            NamedFunction.name(predicateValueFunction),
-                            FormattedFunction.format(predicateValueFunction)
-                                .formatted(predicateValue)
-                        ),
+                    FormattedFunction.format(predicateValueFunction).formatted(predicateValue),
                     me.getValue()
                 )
             );

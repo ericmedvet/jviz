@@ -89,7 +89,7 @@ public class HeatPolyMapSEPAF<E, K, X, V> extends AbstractSingleEPAF<E, HeatPoly
     return new HeatPolyMapPlot(
         titleFunction.apply(k),
         NamedFunction.name(predicateValueFunction),
-        "value.name",
+        "map.function",
         "x",
         "y",
         DoubleRange.UNBOUNDED,
